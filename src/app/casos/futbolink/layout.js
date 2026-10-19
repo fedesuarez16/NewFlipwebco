@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation'
+
+// Caso archivado: la ruta devuelve 404. Quitar notFound() para reactivarlo.
 export const metadata = {
   title: 'Futbolink × Flip — Caso de éxito',
   description: 'Construimos la plataforma que conecta el talento del fútbol global. Más de 8.000 usuarios activos en Europa y Latinoamérica.',
@@ -14,6 +17,6 @@ export const metadata = {
   },
 }
 
-export default function FutbolinkLayout({ children }) {
-  return children
+export default function FutbolinkLayout() {
+  notFound()
 }

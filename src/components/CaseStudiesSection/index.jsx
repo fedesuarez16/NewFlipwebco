@@ -5,6 +5,7 @@ import Link from 'next/link'
 const cases = [
   {
     slug: 'futbolink',
+    archived: true,
     accent: '#22C55E',
     logo: '/images/futbolink-logo.png',
     logoHeight: '38px',
@@ -66,7 +67,7 @@ export default function CaseStudiesSection() {
 
         {/* Casos */}
         <div className="grid md:grid-cols-2 gap-6">
-          {cases.map((c, i) => (
+          {cases.filter((c) => !c.archived).map((c, i) => (
             <motion.div
               key={c.slug}
               initial={{ opacity: 0, y: 24 }}
