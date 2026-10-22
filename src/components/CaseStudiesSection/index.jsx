@@ -23,6 +23,7 @@ const cases = [
   },
   {
     slug: 'drogueria-danna',
+    archived: true,
     accent: '#0EA5E9',
     logo: '/images/DANNA.png',
     logoHeight: '38px',

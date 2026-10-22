@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation'
+
+// Caso archivado: la ruta devuelve 404. Quitar notFound() para reactivarlo.
 export const metadata = {
   title: 'Droguería Danna × Flip — Caso de éxito',
   themeColor: '#0ea5e9',
@@ -15,6 +18,6 @@ export const metadata = {
   },
 }
 
-export default function DrogueriaDannaLayout({ children }) {
-  return children
+export default function DrogueriaDannaLayout() {
+  notFound()
 }
