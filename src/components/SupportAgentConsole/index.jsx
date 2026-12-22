@@ -6,7 +6,7 @@ const ACCENT = '#0E7490'
 const ACCENT_BRIGHT = '#06B6D4'
 const INK = '#0A0A0A'
 const BODY = '#6B6055'
-const SOFT = '#9A8E83'
+const SOFT = '#756A5F'
 const LINE = '#E2D9CC'
 const CREAM = '#F5EFE6'
 
@@ -33,7 +33,7 @@ function Bubble({ kind, text }) {
   return (
     <div className={`flex ${isAgent ? 'justify-start' : 'justify-end'}`}>
       <div
-        className="max-w-[82%] px-3 py-2 text-[11px] leading-relaxed"
+        className="max-w-[82%] px-3 py-2 text-[13px] leading-relaxed"
         style={
           isAgent
             ? { background: CREAM, color: INK, borderRadius: '12px 12px 12px 3px' }
@@ -96,10 +96,10 @@ function ContextRow({ item, index }) {
       </span>
 
       <div className="min-w-0">
-        <div className="text-[9px] font-bold leading-tight" style={{ color: item.action ? ACCENT : '#5F564F' }}>
+        <div className="text-[11px] font-bold leading-tight" style={{ color: item.action ? ACCENT : '#5F564F' }}>
           {item.label}
         </div>
-        <div className="text-[9px] leading-tight mt-0.5" style={{ color: SOFT }}>
+        <div className="text-[11px] leading-tight mt-0.5" style={{ color: SOFT }}>
           {item.value}
         </div>
       </div>
@@ -142,25 +142,25 @@ export default function SupportAgentConsole() {
           >
             <div className="flex items-center gap-2.5">
               <div
-                className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold"
                 style={{ background: 'rgba(6,182,212,0.16)', color: ACCENT }}
               >
                 IA
               </div>
               <div>
-                <div className="text-[11px] font-semibold leading-tight" style={{ color: INK }}>Agente de soporte</div>
-                <div className="text-[9px] font-medium leading-tight" style={{ color: ACCENT }}>en línea · responde en 8s</div>
+                <div className="text-[13px] font-semibold leading-tight" style={{ color: INK }}>Agente de soporte</div>
+                <div className="text-[11px] font-medium leading-tight" style={{ color: ACCENT }}>en línea · responde en 8s</div>
               </div>
             </div>
             <span
-              className="text-[9px] font-medium px-2 py-1 rounded-full"
+              className="text-[11px] font-medium px-2 py-1 rounded-full"
               style={{ background: '#FFFFFF', color: SOFT, border: `1px solid ${LINE}` }}
             >
               WhatsApp
             </span>
           </div>
 
-          <div className="px-4 py-4 flex flex-col justify-end gap-2 overflow-hidden" style={{ height: '316px' }}>
+          <div className="px-4 py-4 flex flex-col justify-end gap-2 overflow-hidden" style={{ height: '380px' }}>
             <AnimatePresence initial={false}>
               {messages.map((msg, i) => (
                 <motion.div
@@ -189,17 +189,17 @@ export default function SupportAgentConsole() {
             className="px-4 py-3 border-b flex items-center justify-between flex-shrink-0"
             style={{ background: '#F7F2EA', borderColor: LINE }}
           >
-            <span className="text-[10px] font-bold" style={{ color: '#5F564F' }}>
+            <span className="text-[12px] font-bold" style={{ color: '#5F564F' }}>
               Lo que hace el agente
             </span>
-            <span className="text-[9px] font-medium tabular-nums" style={{ color: SOFT }}>
+            <span className="text-[11px] font-medium tabular-nums" style={{ color: SOFT }}>
               {context.length}/4
             </span>
           </div>
 
-          <div className="px-4 py-4 flex-1 overflow-hidden">
+          <div className="px-4 py-4 flex-1 overflow-hidden min-h-[200px]">
             {context.length === 0 && (
-              <div className="text-[9px] leading-relaxed" style={{ color: '#C4B9AA' }}>
+              <div className="text-[11px] leading-relaxed" style={{ color: SOFT }}>
                 Esperando la primera consulta…
               </div>
             )}
@@ -218,10 +218,10 @@ export default function SupportAgentConsole() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="text-[10px] font-bold" style={{ color: ACCENT }}>
+                  <div className="text-[12px] font-bold" style={{ color: ACCENT }}>
                     Resuelto en 1:12 ✓
                   </div>
-                  <div className="text-[9px] mt-0.5" style={{ color: SOFT }}>
+                  <div className="text-[11px] mt-0.5" style={{ color: SOFT }}>
                     Sin intervención humana
                   </div>
                 </motion.div>
@@ -232,7 +232,7 @@ export default function SupportAgentConsole() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="text-[10px]"
+                  className="text-[12px]"
                   style={{ color: SOFT }}
                 >
                   Atendiendo…

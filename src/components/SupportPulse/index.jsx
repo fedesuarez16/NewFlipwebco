@@ -5,7 +5,7 @@ const ACCENT = '#0E7490'
 const ACCENT_BRIGHT = '#06B6D4'
 const INK = '#0A0A0A'
 const BODY = '#6B6055'
-const SOFT = '#9A8E83'
+const SOFT = '#756A5F'
 const LINE = '#E2D9CC'
 const CREAM = '#F5EFE6'
 
@@ -44,11 +44,11 @@ export default function SupportPulse() {
         style={{ background: CREAM, borderColor: LINE }}
       >
         <div>
-          <div className="text-[11px] font-semibold leading-tight" style={{ color: INK }}>Pulso de atención</div>
-          <div className="text-[9px] leading-tight mt-0.5" style={{ color: SOFT }}>Últimos 30 días</div>
+          <div className="text-[13px] font-semibold leading-tight" style={{ color: INK }}>Pulso de atención</div>
+          <div className="text-[11px] leading-tight mt-0.5" style={{ color: SOFT }}>Últimos 30 días</div>
         </div>
         <span
-          className="text-[9px] font-semibold px-2 py-1 rounded-full flex-shrink-0"
+          className="text-[11px] font-semibold px-2 py-1 rounded-full flex-shrink-0"
           style={{ background: '#FFFFFF', color: ACCENT, border: '1px solid rgba(6,182,212,0.3)' }}
         >
           Todos los canales
@@ -68,10 +68,10 @@ export default function SupportPulse() {
             style={{ borderColor: LINE }}
           >
             <div className="text-2xl font-bold leading-none tabular-nums" style={{ color: INK }}>{k.value}</div>
-            <div className="text-[9px] font-semibold mt-2 leading-tight" style={{ color: BODY }}>
+            <div className="text-[11px] font-semibold mt-2 leading-tight" style={{ color: BODY }}>
               {k.label}
             </div>
-            <div className="text-[9px] mt-1 leading-tight" style={{ color: SOFT }}>
+            <div className="text-[11px] mt-1 leading-tight" style={{ color: SOFT }}>
               {k.hint}
             </div>
           </motion.div>
@@ -81,10 +81,10 @@ export default function SupportPulse() {
       {/* Volumen por hora */}
       <div className="px-5 pt-5 pb-4 border-t" style={{ borderColor: LINE }}>
         <div className="flex items-center justify-between mb-3">
-          <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: SOFT }}>
+          <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: SOFT }}>
             Consultas por hora
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[9px] font-medium" style={{ color: SOFT }}>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium" style={{ color: SOFT }}>
             <span className="w-2 h-2 rounded-sm" style={{ background: '#A9E0EF' }} />
             madrugada
           </span>
@@ -108,7 +108,7 @@ export default function SupportPulse() {
           ))}
         </div>
 
-        <div className="flex justify-between mt-2 text-[9px] font-medium tabular-nums" style={{ color: SOFT }}>
+        <div className="flex justify-between mt-2 text-[11px] font-medium tabular-nums" style={{ color: SOFT }}>
           {['00', '06', '12', '18', '23'].map((label) => (
             <span key={label}>{label}</span>
           ))}
@@ -120,10 +120,10 @@ export default function SupportPulse() {
         className="px-5 py-3 border-t flex items-center justify-between gap-3"
         style={{ borderColor: LINE, background: '#FBF9F6' }}
       >
-        <span className="text-[10px]" style={{ color: SOFT }}>
+        <span className="text-[12px]" style={{ color: SOFT }}>
           Entre las 22 y las 7 entraron 130 consultas
         </span>
-        <span className="text-[10px] font-bold flex-shrink-0" style={{ color: ACCENT }}>
+        <span className="text-[12px] font-bold flex-shrink-0" style={{ color: ACCENT }}>
           Todas atendidas
         </span>
       </div>

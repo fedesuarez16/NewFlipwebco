@@ -1,41 +1,28 @@
 'use client'
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import FooterSection from '@/components/FooterSection'
-import SupportInbox from '@/components/SupportInbox'
+import SupportWorkspace from '@/components/SupportWorkspace'
+import SupportCapabilities from '@/components/SupportCapabilities'
 import SupportAgentConsole from '@/components/SupportAgentConsole'
+import SupportHandoff from '@/components/SupportHandoff'
+import SupportProactive from '@/components/SupportProactive'
+import SupportKnowledge from '@/components/SupportKnowledge'
+import SupportRules from '@/components/SupportRules'
+import SupportIndustries from '@/components/SupportIndustries'
 import SupportPulse from '@/components/SupportPulse'
+import { Check, ACCENT, INK, BODY, MUTED as SOFT, LINE, CREAM } from '@/components/SupportUI'
 
-/* Tema claro. `ACCENT` es el cian legible sobre fondo claro (contraste AA);
-   `ACCENT_BRIGHT` es el cian pleno y va SOLO en elementos gráficos —como texto
-   sobre blanco da 2,4:1 y es ilegible. */
-const ACCENT = '#0E7490'
-const ACCENT_BRIGHT = '#06B6D4'
-const INK = '#0A0A0A'
-const BODY = '#6B6055'
-const SOFT = '#9A8E83'
-const LINE = '#E2D9CC'
-const CREAM = '#F5EFE6'
+const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=5491133370937'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay, ease: [0.4, 0, 0.2, 1] },
-  }),
+const reveal = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] },
 }
-
-/* Colores de canal oscurecidos para que se lean sobre fondo claro. */
-const channels = [
-  { name: 'WhatsApp', color: '#0D7A3E' },
-  { name: 'Instagram', color: '#C71E5E' },
-  { name: 'Chat web', color: '#0E7490' },
-  { name: 'Email', color: '#7A6E64' },
-  { name: 'Messenger', color: '#0068CC' },
-]
 
 /* La comparación es el corazón de la sección del problema: misma consulta,
    dos operaciones distintas. */
@@ -69,61 +56,63 @@ const comparison = [
 
 const timeline = [
   {
-    step: '01',
-    duration: 'Semana 1-2',
-    title: 'Escuchamos tu operación real',
-    desc: 'Leemos los tickets, chats y mails de los últimos meses y los agrupamos por tipo. No arrancamos con lo que tu equipo cree que pregunta la gente: arrancamos con lo que la gente pregunta. Casi siempre hay una sorpresa acá.',
+    duration: 'Semanas 1 y 2',
+    title: 'Leemos tus conversaciones',
+    desc: 'Agrupamos los tickets, chats y mails de los últimos meses por tipo. Arrancamos con lo que la gente pregunta de verdad.',
   },
   {
-    step: '02',
-    duration: 'Semana 2-3',
-    title: 'Escribimos la respuesta correcta',
-    desc: 'Una sola respuesta aprobada por consulta, y las reglas de derivación: qué resuelve el sistema y qué tiene que ver una persona sí o sí. Sin esta fuente única, la IA no tiene de dónde sacar la verdad y completa inventando.',
+    duration: 'Semanas 2 y 3',
+    title: 'Escribimos las respuestas',
+    desc: 'Una respuesta aprobada por consulta y las reglas de derivación. Sin esa fuente única, la IA completa inventando.',
   },
   {
-    step: '03',
-    duration: 'Semana 3-5',
+    duration: 'Semanas 3 a 6',
     title: 'Construimos y conectamos',
-    desc: 'Los agentes se despliegan en tus canales y se enchufan a tus sistemas: pedidos, facturación, agenda, mesa de ayuda. Recién acá se escribe código, y se escribe sabiendo exactamente qué tiene que hacer.',
+    desc: 'Enchufamos los agentes a tus canales y sistemas, y los probamos con casos reales antes de abrirlos al público.',
   },
   {
-    step: '04',
-    duration: 'Continuo',
+    duration: 'Todas las semanas',
     title: 'Medimos y ajustamos',
-    desc: 'Con conversaciones reales, no con casos de prueba. Cada semana revisamos qué se derivó de más, qué se respondió mal y qué consulta nueva apareció. Un sistema de atención que no se ajusta se degrada solo.',
+    desc: 'Revisamos qué se derivó de más, qué se respondió mal y qué consulta nueva apareció.',
   },
 ]
 
-const solvesAlone = [
-  'Estado de pedidos, envíos y turnos',
-  'Reenvío de facturas y comprobantes',
-  'Cambios de dirección y reprogramaciones',
-  'Datos de producto, stock y precios',
-  'Inicio de devoluciones dentro de la política',
-  'Seguimiento de un reclamo ya abierto',
+const ourWork = [
+  'Analizar tus conversaciones y ordenarlas por tipo',
+  'Redactar las respuestas con el tono de tu marca',
+  'Diseñar las reglas de derivación con tu equipo',
+  'Desarrollar los agentes y las integraciones',
+  'Capacitar a las personas que van a usarlo',
+  'Controlar la calidad y ajustar cada semana',
 ]
 
-const alwaysHuman = [
-  'Reclamos por daño, fraude o mala experiencia',
-  'Excepciones a la política comercial',
-  'Negociaciones y pedidos de descuento',
-  'Cualquier caso con implicancia legal',
-  'Un cliente que pide hablar con una persona',
-  'Todo lo que el agente no entiende con certeza',
+const yourWork = [
+  'Una persona de referencia que conozca la operación',
+  'Acceso a las conversaciones y a los sistemas a conectar',
+  'Tu aprobación de las respuestas antes de publicarlas',
 ]
 
-const integrations = ['WhatsApp Business API', 'Zendesk', 'Freshdesk', 'HubSpot Service', 'Instagram & Messenger', 'Gmail / Outlook', 'Shopify / Tiendanube', 'Webhooks & APIs']
+const integrations = [
+  { group: 'Canales', items: 'WhatsApp Business, Instagram, Messenger, chat web, Gmail y Outlook' },
+  { group: 'Mesa de ayuda y CRM', items: 'Zendesk, Freshdesk y HubSpot' },
+  { group: 'Ventas y cobros', items: 'Shopify, Tiendanube y Mercado Pago' },
+  { group: 'Todo lo demás', items: 'ERP, agenda o sistema propio, por API o webhooks' },
+]
 
 const deliverables = [
   'Mapa de consultas con volumen y prioridad por tipo',
   'Base de conocimiento única, escrita y aprobada',
-  'Reglas de derivación y protocolo de escalamiento',
-  'Agentes de IA desplegados en tus canales de atención',
+  'Reglas de derivación y permisos del agente',
+  'Agentes de IA funcionando en tus canales',
   'Integración con tus sistemas y tu mesa de ayuda',
-  'Panel de resolución, tiempos y satisfacción del cliente',
+  'Panel de resolución, tiempos y satisfacción',
 ]
 
 const faqs = [
+  {
+    q: '¿Quién mantiene el sistema una vez que funciona?',
+    a: 'Nosotros. Revisamos conversaciones reales todas las semanas, corregimos lo que se respondió mal y sumamos las consultas nuevas. Tu equipo no necesita saber de IA ni tener un área técnica.',
+  },
   {
     q: '¿Qué pasa si el agente no sabe algo?',
     a: 'Deriva. Nunca inventa. Esa es la diferencia entre un sistema que se puede poner en producción y una demo que impresiona en una reunión. Si la consulta no está cubierta por la base de conocimiento o el agente no tiene certeza, el caso pasa a una persona con todo el contexto ya armado.',
@@ -139,6 +128,10 @@ const faqs = [
   {
     q: 'Recibo pocas consultas por mes. ¿Me sirve igual?',
     a: 'Puede que no, y te lo vamos a decir en la primera llamada. Por debajo de cierto volumen el proyecto no se paga solo y te conviene ordenar el proceso antes de automatizarlo. Preferimos perder el proyecto antes que venderte algo que no te sirve.',
+  },
+  {
+    q: '¿Puedo escribirles primero a mis clientes por WhatsApp?',
+    a: 'Sí, con reglas. WhatsApp exige que la persona haya aceptado recibir mensajes y que los avisos usen plantillas aprobadas por Meta, que se cobran aparte. Nosotros armamos las plantillas, gestionamos la aprobación y dejamos resuelta la baja para quien no quiera recibir más.',
   },
 ]
 
@@ -203,535 +196,302 @@ function Faq({ item, index }) {
   )
 }
 
+function Heading({ title, accent, children, className = '' }) {
+  return (
+    <motion.div {...reveal} className={`max-w-2xl ${className}`}>
+      <h2 className="text-3xl lg:text-4xl font-bold leading-tight tracking-tight" style={{ color: INK, textWrap: 'balance' }}>
+        {title}
+        {accent && (
+          <>
+            {' '}
+            <span className="font-display font-normal italic" style={{ color: SOFT }}>{accent}</span>
+          </>
+        )}
+      </h2>
+      {children && <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>{children}</p>}
+    </motion.div>
+  )
+}
+
+/* Texto + mockup. `flip` pone el mockup a la izquierda en desktop. */
+function Feature({ title, text, points, flip = false, children }) {
+  return (
+    <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <motion.div {...reveal} className={flip ? 'lg:order-2' : ''}>
+        <h3 className="text-2xl lg:text-3xl font-bold leading-tight tracking-tight" style={{ color: INK, textWrap: 'balance' }}>{title}</h3>
+        <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>{text}</p>
+        <ul className="mt-6 space-y-3">
+          {points.map((p) => (
+            <li key={p} className="flex gap-3 text-sm leading-relaxed" style={{ color: BODY }}>
+              <Check className="w-4 h-4 mt-1" />{p}
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+      <motion.div {...reveal} className="min-w-0">{children}</motion.div>
+    </div>
+  )
+}
+
 export default function AtencionAlClientePage() {
   return (
-    <>
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <Navbar theme="light" />
 
       <main style={{ background: '#FFFFFF', minHeight: '100vh' }}>
 
-        {/* ── HERO — centrado, con la bandeja en vivo debajo a todo el ancho ── */}
-        <section className="relative pt-32 pb-20 px-6 overflow-hidden" style={{ borderBottom: `1px solid ${LINE}` }}>
-          <div
-            className="absolute pointer-events-none"
-            style={{
-              top: '-15%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '900px',
-              height: '560px',
-              background: 'radial-gradient(ellipse at center, rgba(6,182,212,0.14) 0%, rgba(6,182,212,0.05) 42%, transparent 70%)',
-              filter: 'blur(70px)',
-              zIndex: 0,
-            }}
-          />
-
-          <div className="relative z-10 max-w-5xl mx-auto">
-            {/* Breadcrumb */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0}
-              className="flex items-center gap-2 text-xs mb-12"
-              style={{ color: '#B4A896' }}
-            >
+        {/* ── HERO ── */}
+        <section className="pt-32 pb-20 px-6" style={{ background: `linear-gradient(180deg, #FFFFFF 45%, ${CREAM} 100%)` }}>
+          <div className="max-w-6xl mx-auto">
+            <nav aria-label="Ruta" className="flex items-center gap-2 text-xs mb-10" style={{ color: SOFT }}>
               <Link href="/" className="transition-colors hover:text-[#0A0A0A]">Flipwebco</Link>
               <span>/</span>
-              <span style={{ color: SOFT }}>Servicios</span>
+              <Link href="/#servicios" className="transition-colors hover:text-[#0A0A0A]">Servicios</Link>
               <span>/</span>
               <span style={{ color: BODY }}>Atención al cliente</span>
-            </motion.div>
+            </nav>
 
-            <div className="text-center max-w-3xl mx-auto">
-              <motion.span
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.05}
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full border mb-7"
-                style={{ color: ACCENT, borderColor: 'rgba(6,182,212,0.35)', background: 'rgba(6,182,212,0.07)' }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: ACCENT_BRIGHT }} />
-                Atención al cliente y soporte
-              </motion.span>
-
-              <motion.h1
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.12}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight mb-6"
-                style={{ color: INK }}
-              >
-                Automatizá la atención al cliente de tu empresa.{' '}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="max-w-4xl"
+            >
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight" style={{ color: INK, textWrap: 'balance' }}>
+                Automatizamos la atención al cliente de tu empresa.{' '}
                 <span className="font-display font-normal italic" style={{ color: SOFT }}>
-                  Que responda sola, no cualquier cosa.
+                  Nos ocupamos de punta a punta.
                 </span>
-              </motion.h1>
-
-              <motion.p
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.2}
-                className="text-base lg:text-lg leading-relaxed mx-auto max-w-2xl"
-                style={{ color: BODY }}
-              >
-                Agentes de IA que atienden tus canales las 24 horas: responden en segundos, consultan tus sistemas para dar el dato real, resuelven la gestión completa y derivan a tu equipo cuando de verdad hace falta.
-              </motion.p>
-
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.28}
-                className="mt-9 flex flex-wrap gap-3 justify-center"
-              >
-                <a
-                  href="#contacto"
-                  className="inline-flex items-center gap-2 text-white font-semibold px-6 py-3 rounded-lg transition-colors text-sm hover:bg-[#2A2A2A]"
-                  style={{ background: INK }}
-                >
-                  Agendar diagnóstico gratuito →
+              </h1>
+              <p className="mt-6 text-base lg:text-lg leading-relaxed max-w-2xl" style={{ color: BODY }}>
+                Relevamos qué te consultan, construimos los agentes de IA, los conectamos a tus sistemas y los ajustamos todas las semanas. Tu equipo se dedica a los casos que necesitan una persona.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#contacto" className="text-white font-semibold px-6 py-3 rounded-lg transition-colors text-sm bg-[#0A0A0A] hover:bg-[#2A2A2A]">
+                  Agendar diagnóstico gratuito
                 </a>
                 <a
                   href="#como-funciona"
-                  className="inline-flex items-center gap-2 border font-semibold px-6 py-3 rounded-lg transition-colors text-sm hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
+                  className="border font-semibold px-6 py-3 rounded-lg transition-colors text-sm hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
                   style={{ borderColor: LINE, color: BODY }}
                 >
-                  Ver cómo funciona
+                  Ver cómo trabajamos
                 </a>
-              </motion.div>
-
-              {/* Canales atendidos */}
-              <motion.div
-                variants={fadeUp}
-                initial="hidden"
-                animate="visible"
-                custom={0.34}
-                className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5"
-              >
-                {channels.map((c) => (
-                  <span key={c.name} className="inline-flex items-center gap-1.5 text-xs font-medium" style={{ color: SOFT }}>
-                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: c.color }} />
-                    {c.name}
-                  </span>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Bandeja en vivo */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.42}
-              className="mt-14 max-w-2xl mx-auto"
-            >
-              <SupportInbox />
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── EL PROBLEMA — comparación fila por fila ── */}
-        <section className="py-24 px-6" style={{ borderBottom: `1px solid ${LINE}` }}>
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl mb-14"
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                El problema
-              </span>
-              <h2 className="mt-3 text-3xl lg:text-4xl font-bold leading-tight" style={{ color: INK }}>
-                No es que tu equipo atienda mal.{' '}
-                <span className="font-display font-normal italic" style={{ color: SOFT }}>
-                  Es que atiende de a uno.
-                </span>
-              </h2>
-              <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>
-                Cinco personas contestando en serie no escalan, y peor: cada una contesta con su criterio y con lo que se acuerda. Mirá la misma situación de los dos lados.
-              </p>
-            </motion.div>
-
-            {/* Encabezados de columna */}
-            <div className="hidden md:grid md:grid-cols-[1.1fr_1fr_1fr] gap-6 pb-4 mb-2">
-              <span />
-              <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                Cómo se resuelve hoy
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-widest" style={{ color: ACCENT }}>
-                Con el sistema andando
-              </span>
-            </div>
-
-            <div className="space-y-px" style={{ background: LINE }}>
-              {comparison.map((row, i) => (
-                <motion.div
-                  key={row.moment}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.07 }}
-                  className="grid md:grid-cols-[1.1fr_1fr_1fr] gap-3 md:gap-6 p-5 md:px-2 md:py-6"
-                  style={{ background: '#FFFFFF' }}
-                >
-                  <div className="text-sm font-semibold leading-snug" style={{ color: INK }}>{row.moment}</div>
-
-                  <div className="flex gap-2.5 items-start">
-                    <span className="md:hidden text-[10px] font-semibold uppercase tracking-widest pt-0.5 flex-shrink-0" style={{ color: SOFT }}>
-                      Hoy
-                    </span>
-                    <p className="text-sm leading-relaxed" style={{ color: '#A0958A' }}>
-                      {row.before}
-                    </p>
-                  </div>
-
-                  <div className="flex gap-2.5 items-start">
-                    <svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke={ACCENT} strokeWidth={2} viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    <p className="text-sm leading-relaxed" style={{ color: BODY }}>
-                      {row.after}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CÓMO FUNCIONA — recorrido de 4 pasos ── */}
-        <section id="como-funciona" className="py-24 px-6" style={{ background: CREAM, borderBottom: `1px solid ${LINE}` }}>
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl mb-16"
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                Cómo funciona
-              </span>
-              <h2 className="mt-3 text-3xl lg:text-4xl font-bold leading-tight" style={{ color: INK }}>
-                El bot es la última parte del trabajo.{' '}
-                <span className="font-display font-normal italic" style={{ color: '#7A6E5F' }}>
-                  Y también la más fácil.
-                </span>
-              </h2>
-              <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>
-                Las dos primeras semanas no se escribe código: se ordena qué contesta tu empresa y con qué criterio. Automatizar una atención que nadie ordenó antes te da respuestas equivocadas, solo que más rápido y a más gente.
-              </p>
-            </motion.div>
-
-            <div className="relative">
-              {/* Línea del recorrido */}
-              <div
-                className="absolute left-[19px] top-3 bottom-3 w-px hidden sm:block"
-                style={{ background: 'linear-gradient(180deg, rgba(6,182,212,0.55) 0%, rgba(6,182,212,0.12) 100%)' }}
-              />
-
-              <div className="space-y-10">
-                {timeline.map((item, i) => (
-                  <motion.div
-                    key={item.step}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-60px' }}
-                    transition={{ duration: 0.5, delay: i * 0.08 }}
-                    className="relative sm:pl-16"
-                  >
-                    {/* Marcador */}
-                    <div
-                      className="hidden sm:flex absolute left-0 top-0 w-10 h-10 rounded-full items-center justify-center text-xs font-bold"
-                      style={{
-                        background: '#FFFFFF',
-                        border: `1px solid ${i === 0 ? 'rgba(6,182,212,0.5)' : LINE}`,
-                        color: i === 0 ? ACCENT : SOFT,
-                      }}
-                    >
-                      {item.step}
-                    </div>
-
-                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-2.5">
-                      <span className="sm:hidden text-xs font-bold" style={{ color: ACCENT }}>{item.step}</span>
-                      <h3 className="text-xl lg:text-2xl font-bold leading-tight" style={{ color: INK }}>{item.title}</h3>
-                      <span
-                        className="text-[10px] font-semibold uppercase tracking-widest px-2 py-1 rounded-full border"
-                        style={{ color: SOFT, borderColor: '#DCCFBE', background: '#FFFFFF' }}
-                      >
-                        {item.duration}
-                      </span>
-                    </div>
-                    <p className="text-sm lg:text-base leading-relaxed max-w-2xl" style={{ color: BODY }}>
-                      {item.desc}
-                    </p>
-                  </motion.div>
-                ))}
               </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="mt-14"
+            >
+              <SupportWorkspace />
+              <p className="mt-4 text-xs" style={{ color: SOFT }}>
+                Así se ve la atención de una empresa con el servicio funcionando. Elegí una conversación. Las pantallas de esta página son demostraciones con datos de ejemplo.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ── EL PROBLEMA ── */}
+        <section className="py-24 px-6">
+          <div className="max-w-5xl mx-auto">
+            <Heading title="No es que tu equipo atienda mal." accent="Es que atiende de a uno." className="mb-12">
+              Sumar gente para contestar lo mismo sale caro y no mejora la respuesta. Esta es la misma situación, antes y después de trabajar juntos.
+            </Heading>
+
+            <div className="hidden md:grid md:grid-cols-3 gap-8 pb-4 text-sm font-semibold">
+              <span />
+              <span style={{ color: SOFT }}>Hoy</span>
+              <span style={{ color: ACCENT }}>Con el servicio</span>
             </div>
+            {comparison.map((row) => (
+              <motion.div key={row.moment} {...reveal} className="grid md:grid-cols-3 gap-3 md:gap-8 py-6 border-t" style={{ borderColor: LINE }}>
+                <h3 className="text-base font-semibold leading-snug" style={{ color: INK }}>{row.moment}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: SOFT }}>
+                  <span className="md:hidden font-semibold">Hoy: </span>{row.before}
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: INK }}>
+                  <span className="md:hidden font-semibold" style={{ color: ACCENT }}>Con el servicio: </span>{row.after}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── CÓMO TRABAJAMOS ── */}
+        <section id="como-funciona" className="py-24 px-6 scroll-mt-16 border-t" style={{ borderColor: LINE }}>
+          <div className="max-w-5xl mx-auto">
+            <Heading title="Contratás un equipo que lo resuelve." accent="No otro software para configurar." className="mb-14">
+              Funcionando en 4 a 6 semanas. Las dos primeras no se escribe código: ordenamos qué contesta tu empresa y con qué criterio.
+            </Heading>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+              {timeline.map((item) => (
+                <motion.li key={item.title} {...reveal} className="border-t-2 pt-5" style={{ borderColor: ACCENT }}>
+                  <div className="text-sm font-medium" style={{ color: ACCENT }}>{item.duration}</div>
+                  <h3 className="mt-2 text-lg font-bold leading-snug" style={{ color: INK }}>{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed" style={{ color: BODY }}>{item.desc}</p>
+                </motion.li>
+              ))}
+            </ol>
+            <motion.div {...reveal} className="mt-16 grid md:grid-cols-[1.5fr_1fr] rounded-2xl border overflow-hidden" style={{ borderColor: LINE }}>
+              <div className="p-7 lg:p-9">
+                <h3 className="text-xl font-bold" style={{ color: INK }}>De esto nos ocupamos nosotros</h3>
+                <ul className="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-3.5">
+                  {ourWork.map((w) => (
+                    <li key={w} className="flex gap-3 text-sm leading-relaxed" style={{ color: BODY }}><Check className="w-4 h-4 mt-1" />{w}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-7 lg:p-9" style={{ background: CREAM }}>
+                <h3 className="text-xl font-bold" style={{ color: INK }}>Esto necesitamos de tu empresa</h3>
+                <ul className="mt-5 space-y-3.5">
+                  {yourWork.map((w) => (
+                    <li key={w} className="text-sm leading-relaxed" style={{ color: BODY }}>{w}</li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ── QUÉ PUEDE HACER — explorador interactivo ── */}
+        <section id="que-puede-hacer" className="py-24 px-6 scroll-mt-16" style={{ background: CREAM }}>
+          <div className="max-w-5xl mx-auto">
+            <Heading title="Lo que podemos construir para tu empresa" className="mb-12">
+              Elegimos con vos qué funciones tienen sentido para tu operación. Tocá cada una para ver cómo la vive tu cliente.
+            </Heading>
+            <SupportCapabilities />
           </div>
         </section>
 
         {/* ── EL AGENTE EN ACCIÓN ── */}
-        <section className="py-24 px-6" style={{ borderBottom: `1px solid ${LINE}` }}>
+        <section className="py-24 px-6">
           <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl mb-12"
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                El agente en acción
-              </span>
-              <h2 className="mt-3 text-3xl lg:text-4xl font-bold leading-tight" style={{ color: INK }}>
-                Un bot responde.{' '}
-                <span className="font-display font-normal italic" style={{ color: SOFT }}>
-                  Un agente resuelve.
-                </span>
-              </h2>
-              <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>
-                A la izquierda, lo que ve el cliente. A la derecha, lo que el agente consulta y ejecuta mientras conversa. Esa columna derecha es todo el servicio: sin acceso a tus sistemas, la conversación es humo.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6 }}
-            >
+            <Heading title="Un bot responde." accent="Un agente resuelve." className="mb-12">
+              La diferencia está en la integración, y es la parte que desarrollamos a medida: a la derecha ves lo que el agente consulta y ejecuta en los sistemas de tu empresa.
+            </Heading>
+            <motion.div {...reveal}>
               <SupportAgentConsole />
             </motion.div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              {['Responde en segundos', 'Consulta sistemas reales', 'Ejecuta la gestión completa', 'Deriva cuando corresponde'].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-3 py-1.5 rounded-full border"
-                  style={{ color: BODY, borderColor: LINE }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* ── QUÉ SÍ Y QUÉ NO ── */}
-        <section className="py-24 px-6" style={{ background: CREAM, borderBottom: `1px solid ${LINE}` }}>
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl mb-14"
+        {/* ── PARA TU EQUIPO ── */}
+        <section className="pb-24 px-6">
+          <div className="max-w-5xl mx-auto space-y-24 lg:space-y-32">
+            <Feature
+              title="Tu equipo recibe el caso armado y una respuesta lista"
+              text="Cuando algo necesita criterio humano, la persona no empieza de cero. Lee un resumen, elige el tono y envía."
+              points={[
+                'Detecta enojo, urgencia y reclamos repetidos para ordenar la cola',
+                'Asigna a la persona correcta según el tema',
+                'El cliente no tiene que contar todo otra vez',
+              ]}
             >
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                Los límites
-              </span>
-              <h2 className="mt-3 text-3xl lg:text-4xl font-bold leading-tight" style={{ color: INK }}>
-                Nadie automatiza el 100%.{' '}
-                <span className="font-display font-normal italic" style={{ color: '#7A6E5F' }}>
-                  Y el que te lo promete, miente.
-                </span>
-              </h2>
-              <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>
-                Definir qué NO va a tocar el agente es tan importante como definir qué sí. Esta lista se acuerda en la Fase 1 y queda escrita, para que no se descubra con el primer cliente enojado.
-              </p>
-            </motion.div>
+              <SupportHandoff />
+            </Feature>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="rounded-2xl border p-8"
-                style={{
-                  background: 'linear-gradient(160deg, rgba(6,182,212,0.09) 0%, #FFFFFF 58%)',
-                  borderColor: 'rgba(6,182,212,0.35)',
-                }}
-              >
-                <div className="flex items-baseline justify-between gap-3 mb-6">
-                  <h3 className="text-lg font-bold leading-tight" style={{ color: INK }}>El agente resuelve solo</h3>
-                  <span className="text-2xl font-bold tabular-nums flex-shrink-0" style={{ color: ACCENT }}>87%</span>
-                </div>
-                <div className="space-y-3.5">
-                  {solvesAlone.map((item) => (
-                    <div key={item} className="flex gap-3 items-start">
-                      <svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke={ACCENT} strokeWidth={2} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                      </svg>
-                      <span className="text-sm leading-relaxed" style={{ color: BODY }}>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+            <Feature
+              flip
+              title="Avisa antes de que te pregunten"
+              text="Buena parte de las consultas son gente que quiere saber algo que tu sistema ya sabe. El agente lo cuenta primero y atiende a quien responde."
+              points={[
+                'Demoras, turnos, vencimientos y reposición de stock',
+                'Cada respuesta sigue en la misma conversación',
+                'Solo a clientes que aceptaron recibir avisos',
+              ]}
+            >
+              <SupportProactive />
+            </Feature>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="rounded-2xl border p-8"
-                style={{ background: '#FFFFFF', borderColor: LINE }}
-              >
-                <div className="flex items-baseline justify-between gap-3 mb-6">
-                  <h3 className="text-lg font-bold leading-tight" style={{ color: INK }}>Siempre va a una persona</h3>
-                  <span className="text-2xl font-bold tabular-nums flex-shrink-0" style={{ color: '#7A6E5F' }}>13%</span>
-                </div>
-                <div className="space-y-3.5">
-                  {alwaysHuman.map((item) => (
-                    <div key={item} className="flex gap-3 items-start">
-                      <svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="#7A6E5F" strokeWidth={2} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                      </svg>
-                      <span className="text-sm leading-relaxed" style={{ color: BODY }}>{item}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-7 pt-6 border-t" style={{ borderColor: LINE }}>
-                  <p className="text-sm font-semibold leading-relaxed" style={{ color: INK }}>
-                    Ese 13% llega con el historial completo y la gestión explicada. Tu equipo decide, no investiga.
-                  </p>
-                </div>
-              </motion.div>
-            </div>
+            <Feature
+              title="Te muestra lo que todavía no sabe"
+              text="Cuando una pregunta se repite y no tiene respuesta aprobada, el agente la junta, propone un texto y espera tu visto bueno."
+              points={[
+                'Nada nuevo se publica sin aprobación',
+                'Una corrección vale para todos los canales a la vez',
+                'Ves qué le falta explicar a tu web o a tu local',
+              ]}
+            >
+              <SupportKnowledge />
+            </Feature>
           </div>
         </section>
 
-        {/* ── EL PULSO — mockup de métricas ── */}
-        <section className="py-24 px-6" style={{ borderBottom: `1px solid ${LINE}` }}>
+        {/* ── POR RUBRO ── */}
+        <section className="pb-24 px-6">
           <div className="max-w-5xl mx-auto">
-            <div className="grid lg:grid-cols-[1fr_1.15fr] gap-14 lg:gap-16 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                  El resultado
-                </span>
-                <h2 className="mt-3 text-3xl lg:text-4xl font-bold leading-tight" style={{ color: INK }}>
-                  Tus clientes escriben a las tres de la mañana.{' '}
-                  <span className="font-display font-normal italic" style={{ color: SOFT }}>
-                    Ahora vas a saber cuántos.
-                  </span>
-                </h2>
-                <p className="mt-5 text-base leading-relaxed" style={{ color: BODY }}>
-                  Mirá las barras de la madrugada. Esa es gente que consulta cuando puede, no cuando tu equipo está disponible. Hoy espera hasta la mañana siguiente y llega fría; con el sistema andando se atiende en el momento.
-                </p>
-                <p className="mt-4 text-base leading-relaxed" style={{ color: BODY }}>
-                  Y todo lo demás también se mide: cuánto se tarda en responder, qué porcentaje se resuelve sin intervención, qué tipo de consulta se deriva más y qué tan conforme queda el cliente. Todo contra la línea de base que medimos antes de tocar nada.
-                </p>
-              </motion.div>
+            <Heading title="Cada empresa recibe consultas distintas" className="mb-12">
+              Por eso no instalamos un bot genérico. Estos son ejemplos de lo que se resuelve en cada rubro.
+            </Heading>
+            <motion.div {...reveal}>
+              <SupportIndustries />
+            </motion.div>
+          </div>
+        </section>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-              >
-                <SupportPulse />
-              </motion.div>
-            </div>
+        {/* ── LOS LÍMITES ── */}
+        <section className="py-24 px-6" style={{ background: CREAM }}>
+          <div className="max-w-5xl mx-auto">
+            <Heading title="Nadie automatiza el 100%." accent="Vos decidís hasta dónde llega." className="mb-12">
+              Definimos con vos qué resuelve solo, qué necesita tu permiso y qué va directo a una persona. Queda escrito antes de salir a producción.
+            </Heading>
+            <motion.div {...reveal}>
+              <SupportRules />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ── MÉTRICAS ── */}
+        <section className="py-24 px-6">
+          <div className="max-w-5xl mx-auto">
+            <Feature
+              title="Resultados que podés mostrar en una reunión de dirección"
+              text="Medimos cómo atiende hoy tu empresa antes de tocar nada, y comparamos todo contra ese punto de partida."
+              points={[
+                'Tiempo de respuesta y de resolución por canal',
+                'Qué se resuelve solo y qué se deriva más',
+                'Satisfacción por tipo de consulta',
+              ]}
+            >
+              <SupportPulse />
+            </Feature>
           </div>
         </section>
 
         {/* ── QUÉ RECIBÍS + INTEGRACIONES ── */}
-        <section className="py-24 px-6" style={{ borderBottom: `1px solid ${LINE}` }}>
-          <div className="max-w-5xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-16">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                  Qué recibís
-                </span>
-                <h2 className="mt-3 text-3xl font-bold leading-tight mb-7" style={{ color: INK }}>
-                  Entregables concretos, no diapositivas
-                </h2>
-                <div className="space-y-3">
-                  {deliverables.map((d) => (
-                    <div key={d} className="flex gap-3 items-start">
-                      <svg className="w-4 h-4 flex-shrink-0 mt-1" fill="none" stroke={ACCENT} strokeWidth={2} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                      </svg>
-                      <span className="text-sm leading-relaxed" style={{ color: BODY }}>{d}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                  Integraciones
-                </span>
-                <h2 className="mt-3 text-3xl font-bold leading-tight mb-7" style={{ color: INK }}>
-                  Se conecta a lo que ya usás
-                </h2>
-                <p className="text-sm leading-relaxed mb-7" style={{ color: BODY }}>
-                  No te pedimos cambiar de mesa de ayuda ni migrar tus canales. Pedirte que migres de herramientas al mismo tiempo que automatizás es sumar un riesgo que no hace falta correr.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {integrations.map((tech, i) => (
-                    <motion.span
-                      key={tech}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}
-                      className="text-sm font-medium px-4 py-2 rounded-full border"
-                      style={{ color: BODY, borderColor: LINE, background: '#FFFFFF' }}
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
+        <section className="py-24 px-6 border-t" style={{ borderColor: LINE }}>
+          <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-16">
+            <motion.div {...reveal}>
+              <h2 className="text-2xl lg:text-3xl font-bold leading-tight mb-7" style={{ color: INK }}>Qué te queda</h2>
+              <ul className="space-y-3.5">
+                {deliverables.map((d) => (
+                  <li key={d} className="flex gap-3 text-sm leading-relaxed" style={{ color: BODY }}>
+                    <Check className="w-4 h-4 mt-1" />{d}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+            <motion.div {...reveal}>
+              <h2 className="text-2xl lg:text-3xl font-bold leading-tight mb-7" style={{ color: INK }}>Se conecta a lo que ya usás</h2>
+              <dl className="space-y-5">
+                {integrations.map((x) => (
+                  <div key={x.group}>
+                    <dt className="text-sm font-semibold" style={{ color: INK }}>{x.group}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed" style={{ color: BODY }}>{x.items}</dd>
+                  </div>
+                ))}
+              </dl>
+            </motion.div>
           </div>
         </section>
 
         {/* ── PREGUNTAS FRECUENTES ── */}
-        <section className="py-24 px-6" style={{ borderBottom: `1px solid ${LINE}` }}>
+        <section className="py-24 px-6 border-t" style={{ borderColor: LINE }}>
           <div className="max-w-3xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="mb-10"
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                Lo que siempre nos preguntan
-              </span>
-              <h2 className="mt-3 text-3xl lg:text-4xl font-bold leading-tight" style={{ color: INK }}>
-                Las dudas razonables{' '}
-                <span className="font-display font-normal italic" style={{ color: SOFT }}>
-                  antes de firmar
-                </span>
-              </h2>
-            </motion.div>
-
+            <Heading title="Las dudas razonables" accent="antes de firmar" className="mb-10" />
             <div style={{ borderTop: `1px solid ${LINE}` }}>
               {faqs.map((item, i) => (
                 <Faq key={item.q} item={item} index={i} />
@@ -749,12 +509,9 @@ export default function AtencionAlClientePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: SOFT }}>
-                Empecemos por el diagnóstico
-              </span>
               <h2 className="mt-4 text-4xl lg:text-5xl font-bold leading-tight tracking-tight" style={{ color: INK }}>
-                Veamos qué te preguntan tus clientes{' '}
-                <span className="font-display font-normal italic" style={{ color: '#7A6E5F' }}>
+                Contanos cómo atiende tu empresa{' '}
+                <span className="font-display font-normal italic" style={{ color: SOFT }}>
                   hoy.
                 </span>
               </h2>
@@ -763,13 +520,13 @@ export default function AtencionAlClientePage() {
               </p>
               <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
                 <a
-                  href="https://api.whatsapp.com/send?phone=5491133370937"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="text-white font-semibold px-8 py-4 rounded-xl transition-colors text-sm hover:bg-[#2A2A2A]"
                   style={{ background: INK }}
                 >
-                  Agendar diagnóstico gratuito →
+                  Agendar diagnóstico gratuito
                 </a>
                 <Link
                   href="/#servicios"
@@ -785,7 +542,7 @@ export default function AtencionAlClientePage() {
 
       </main>
 
-      <FooterSection />
-    </>
+      <FooterSection theme="light" />
+    </MotionConfig>
   )
 }
