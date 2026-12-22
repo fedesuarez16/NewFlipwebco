@@ -6,7 +6,7 @@
  *  - src/app/servicios/<slug>/layout.js → metadata
  *  - src/components/ServicesGrid        → tarjetas del home (number, title, description, tags)
  *
- * `automatizacion-de-ventas` y `atencion-al-cliente` NO viven acá: son los
+ * `automatizacion-de-ventas`, `atencion-al-cliente` y `asistente-interno` NO viven acá: son los
  * servicios destacados y tienen página propia con mockups a medida. Sus datos
  * de tarjeta están en src/components/ServicesGrid.
  */

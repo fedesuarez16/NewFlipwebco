@@ -57,6 +57,26 @@ const featuredServices = [
       ],
     },
   },
+  {
+    href: '/servicios/asistente-interno',
+    accent: '#4CCFE6',
+    accentRgb: '76,207,230',
+    eyebrow: 'Servicio destacado',
+    title: 'Asistente Interno para tu Equipo',
+    description:
+      'Tu equipo pregunta por chat y recibe la respuesta al momento, sacada de los manuales, contratos y tickets de tu empresa. Cada dato muestra el documento de origen, y cada persona ve solo lo que le corresponde.',
+    tags: ['Documentos internos', 'Agentes de IA', 'Slack y Teams', 'Permisos por área'],
+    mini: {
+      kind: 'list',
+      items: [
+        { label: '¿Cuándo vence el contrato?', value: 'Contrato' },
+        { label: '¿Cuántos días por mudanza?', value: 'Manual' },
+        { label: '¿Cómo se resolvió el corte?', value: 'Ticket' },
+        { label: '¿Hasta cuánto bonifico?', value: 'Política' },
+        { label: '¿Quién autoriza el viaje?', value: '→ Administración', muted: true },
+      ],
+    },
+  },
 ]
 
 export default function ServicesGrid() {
