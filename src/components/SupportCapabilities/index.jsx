@@ -1,18 +1,18 @@
 'use client'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Bubble, Check, FOCUS, ACCENT, INK, BODY, MUTED, LINE, CREAM, PAPER } from '@/components/SupportUI'
+import { Bubble, FOCUS, ACCENT, INK, BODY, MUTED, LINE, CREAM, PAPER } from '@/components/SupportUI'
 
 /* Alturas fijas: la onda es decorativa y tiene que ser igual en server y cliente. */
 const WAVE = [6, 11, 17, 9, 20, 14, 8, 18, 22, 12, 7, 15, 19, 10, 16, 8, 13, 6]
 
 function Card({ title, children, cta }) {
   return (
-    <div className="max-w-[88%] rounded-xl border overflow-hidden" style={{ borderColor: LINE, background: '#FFFFFF' }}>
-      <div className="px-3.5 pt-3 text-[13px] font-semibold" style={{ color: INK }}>{title}</div>
+    <div className="max-w-[88%] rounded-xl border overflow-hidden" style={{ borderColor: LINE, background: CREAM }}>
+      <div className="px-3.5 pt-3 text-[13px] font-medium" style={{ color: INK }}>{title}</div>
       <div className="px-3.5 py-2.5 text-xs leading-relaxed" style={{ color: BODY }}>{children}</div>
       {cta && (
-        <div className="border-t py-2.5 text-center text-[13px] font-semibold" style={{ borderColor: LINE, color: ACCENT }}>{cta}</div>
+        <div className="border-t py-2.5 text-center text-[13px] font-medium" style={{ borderColor: LINE, color: ACCENT }}>{cta}</div>
       )}
     </div>
   )
@@ -22,7 +22,7 @@ function Line({ label, value }) {
   return (
     <div className="flex justify-between gap-4 py-0.5">
       <span>{label}</span>
-      <span className="font-semibold tabular-nums" style={{ color: INK }}>{value}</span>
+      <span className="font-medium tabular-nums" style={{ color: INK }}>{value}</span>
     </div>
   )
 }
@@ -64,9 +64,9 @@ const SCENARIOS = [
     chat: (
       <>
         <Client>
-          <div className="rounded-lg bg-white px-3.5 py-3 w-[180px]" style={{ color: INK }}>
+          <div className="rounded-lg bg-[#0E0D0D] px-3.5 py-3 w-[180px]" style={{ color: INK }}>
             <div className="text-[11px]" style={{ color: MUTED }}>Comprobante</div>
-            <div className="text-lg font-bold tabular-nums mt-0.5">$ 48.500</div>
+            <div className="text-lg font-medium tabular-nums mt-0.5">$ 48.500</div>
             <div className="text-[11px] mt-1.5" style={{ color: MUTED }}>Transferencia · 14:32</div>
           </div>
           <div className="mt-2">Ahí te pasé el pago</div>
@@ -105,7 +105,7 @@ const SCENARIOS = [
         <Agent>Sí. Con la misma profesional tengo estos horarios:</Agent>
         <div className="flex flex-wrap gap-2">
           {['Vie 10:30', 'Vie 16:00', 'Lun 9:15'].map((s, i) => (
-            <span key={s} className="text-xs font-semibold px-3 py-2 rounded-lg border" style={{ borderColor: i === 1 ? ACCENT : LINE, color: i === 1 ? ACCENT : BODY, background: '#FFFFFF' }}>{s}</span>
+            <span key={s} className="text-xs font-medium px-3 py-2 rounded-lg border" style={{ borderColor: i === 1 ? ACCENT : LINE, color: i === 1 ? ACCENT : BODY, background: CREAM }}>{s}</span>
           ))}
         </div>
         <Client>Viernes 16</Client>
@@ -137,7 +137,7 @@ const SCENARIOS = [
         <Client>Oi! Vocês entregam em hotel? Fico em Buenos Aires até sábado</Client>
         <Agent>Oi! Entregamos sim. Se você comprar hoje, chega na quinta-feira. Qual é o endereço do hotel?</Agent>
         <div className="rounded-lg border px-3.5 py-3 text-xs leading-relaxed" style={{ borderColor: LINE, background: PAPER, color: BODY }}>
-          <span className="font-semibold" style={{ color: INK }}>Tu equipo lee: </span>
+          <span className="font-medium" style={{ color: INK }}>Tu equipo lee: </span>
           pregunta si entregamos en hoteles, está hasta el sábado. Se le ofreció entrega el jueves.
         </div>
       </>
@@ -175,13 +175,13 @@ export default function SupportCapabilities() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setActive(i)}
-                className={`flex-shrink-0 lg:w-full text-left rounded-full lg:rounded-xl border px-4 lg:px-5 py-2.5 lg:py-3.5 transition-colors ${FOCUS} ${on ? 'bg-white border-[#0E7490] lg:border-[#E2D9CC]' : 'border-[#DCCFBE] lg:border-transparent hover:bg-white/60'}`}
+className={`flex-shrink-0 lg:w-full text-left rounded-full lg:rounded-none border lg:border-0 lg:border-t px-4 lg:px-0 py-2.5 lg:py-5 transition-colors border-[#2A2826] hover:text-[#F2EFEA] ${on ? 'text-[#F2EFEA] border-[#4CCFE6]' : 'text-[#968F87]'} ${FOCUS}`}
               >
-                <span className="block text-sm lg:text-lg font-semibold whitespace-nowrap lg:whitespace-normal" style={{ color: on ? INK : BODY }}>{s.title}</span>
+                <span className="block text-sm lg:text-2xl font-normal lg:font-light tracking-tight whitespace-nowrap lg:whitespace-normal">{s.title}</span>
                 {on && (
                   <span className="hidden lg:block mt-1.5">
-                    <span className="block text-sm leading-relaxed" style={{ color: BODY }}>{s.desc}</span>
-                    <span className="flex items-center gap-2 text-xs font-medium mt-2.5" style={{ color: ACCENT }}><Check />{s.uses}</span>
+                    <span className="block text-base leading-relaxed max-w-lg" style={{ color: BODY }}>{s.desc}</span>
+                    <span className="flex items-center gap-2 text-xs font-medium mt-2.5" style={{ color: ACCENT }}>Se conecta con: {s.uses}</span>
                   </span>
                 )}
               </button>
@@ -190,17 +190,17 @@ export default function SupportCapabilities() {
         </div>
         <div className="lg:hidden mt-5">
           <p className="text-sm leading-relaxed" style={{ color: BODY }}>{current.desc}</p>
-          <p className="flex items-center gap-2 text-xs font-medium mt-2.5" style={{ color: ACCENT }}><Check />{current.uses}</p>
+          <p className="flex items-center gap-2 text-xs font-medium mt-2.5" style={{ color: ACCENT }}>Se conecta con: {current.uses}</p>
         </div>
       </div>
 
       {/* Teléfono del cliente */}
-      <div className="mx-auto w-full max-w-[360px] rounded-[2.75rem] p-2.5" style={{ background: INK, boxShadow: '0 30px 60px -30px rgba(10,10,10,0.45)' }}>
-        <div className="rounded-[2.2rem] overflow-hidden bg-white flex flex-col h-[600px]">
+      <div className="mx-auto w-full max-w-[360px] rounded-[2.75rem] p-2.5" style={{ background: '#2A2826' }}>
+        <div className="rounded-[2.2rem] overflow-hidden bg-[#0E0D0D] flex flex-col h-[600px]">
           <div className="flex items-center gap-3 px-5 pt-6 pb-3.5 border-b" style={{ background: CREAM, borderColor: LINE }}>
-            <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white" style={{ background: ACCENT }}>T</span>
+            <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium" style={{ background: INK, color: '#0A0A0A' }}>T</span>
             <span>
-              <span className="block text-sm font-semibold leading-tight" style={{ color: INK }}>Tu empresa</span>
+              <span className="block text-sm font-medium leading-tight" style={{ color: INK }}>Tu empresa</span>
               <span className="block text-[11px] mt-0.5" style={{ color: MUTED }}>en línea</span>
             </span>
           </div>

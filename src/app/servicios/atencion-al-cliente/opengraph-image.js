@@ -7,301 +7,63 @@ export const alt = 'Automatizá la atención al cliente de tu empresa — Flip'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/* Tema claro, igual que la página. `ACCENT` es el cian legible sobre claro;
-   `ACCENT_BRIGHT` solo para elementos gráficos. */
-const ACCENT = '#0E7490'
-const ACCENT_BRIGHT = '#06B6D4'
-const INK = '#0A0A0A'
-const BODY = '#6B6055'
-const SOFT = '#9A8E83'
-const LINE = '#E2D9CC'
-const CREAM = '#F5EFE6'
+const DIR = join(process.cwd(), 'src/app/servicios/atencion-al-cliente')
 
-/* Colores de canal oscurecidos para que se lean sobre fondo claro. */
-const CHANNELS = [
-  { label: 'WhatsApp', color: '#0D7A3E' },
-  { label: 'Instagram', color: '#C71E5E' },
-  { label: 'Chat web', color: '#0E7490' },
-  { label: 'Email', color: '#7A6E64' },
+/* La misma idea del hero: entran consultas, pasan por Flip y salen resueltas.
+   Pocas palabras y grandes: en WhatsApp esto se ve del tamaño de una estampilla.
+   Todo cuelga del eje central (x = 600), con el mismo margen a los cuatro lados. */
+const ROWS = [
+  { ask: 'Quiero una reunión', answer: 'Jueves a las 10' },
+  { ask: '¿Me pasás la factura?', answer: 'Factura enviada' },
+  { ask: 'Tengo un reclamo', answer: 'Lo toma Valeria', human: true },
 ]
+const MARGIN = 64
+const BUBBLE = { w: 320, h: 76, gap: 22 }
+const TOP = 630 - MARGIN - (BUBBLE.h * 3 + BUBBLE.gap * 2)
+const LEFT_END = MARGIN + BUBBLE.w
+const RIGHT_X = 1200 - LEFT_END
+const LOGO = { w: 292, h: 101 }
+const LOGO_X = 600 - LOGO.w / 2
+const CY = TOP + BUBBLE.h * 1.5 + BUBBLE.gap
+const SPREAD = 20
 
-/* Tres consultas lado a lado en vez del panel vertical del hero: mismo relato,
-   otra UI. La tercera deriva a una persona — la promesa se sostiene también acá. */
-const TICKETS = [
-  {
-    initials: 'MG',
-    name: 'Martín G.',
-    channel: { label: 'WhatsApp', color: '#0D7A3E' },
-    text: '¿Dónde está mi pedido #4821?',
-    status: 'Resuelto en 12s',
-  },
-  {
-    initials: 'CP',
-    name: 'Carla P.',
-    channel: { label: 'Instagram', color: '#C71E5E' },
-    text: '¿Hacen envíos a Córdoba?',
-    status: 'Resuelto en 8s',
-  },
-  {
-    initials: 'DA',
-    name: 'Diego A.',
-    channel: { label: 'Chat web', color: '#0E7490' },
-    text: 'Llegó roto, quiero reclamar',
-    status: 'Derivado a Valeria',
-    escalated: true,
-  },
-]
+const rowY = (i) => TOP + i * (BUBBLE.h + BUBBLE.gap)
+const curve = (x1, y1, x2, y2) => `M${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}`
 
 export default function Image() {
-  const logoBuffer = readFileSync(join(process.cwd(), 'public/logo.png'))
-  const logo = `data:image/png;base64,${logoBuffer.toString('base64')}`
+  const logo = `data:image/png;base64,${readFileSync(join(process.cwd(), 'public/logo.png')).toString('base64')}`
+  const font = readFileSync(join(DIR, 'HankenGrotesk-Light.ttf'))
+
+  const bubble = { position: 'absolute', width: BUBBLE.w, height: BUBBLE.h, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, letterSpacing: '-0.01em', borderRadius: 38 }
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: '1200px',
-          height: '630px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#FFFFFF',
-          fontFamily: 'Inter, system-ui, sans-serif',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        {/* Halo cian centrado — refuerza la simetría del layout */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '-230px',
-            left: '190px',
-            width: '820px',
-            height: '640px',
-            background: 'radial-gradient(ellipse at center, rgba(6,182,212,0.20) 0%, transparent 68%)',
-            filter: 'blur(70px)',
-            display: 'flex',
-          }}
-        />
-
-        {/* ── Bloque de texto centrado ── */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            position: 'relative',
-            padding: '0 70px',
-          }}
-        >
-          {/* `public/logo.png` es blanco: sobre fondo claro va dentro de una
-              píldora oscura, que además ancla la marca en el diseño light. */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '11px 20px',
-              borderRadius: '12px',
-              background: INK,
-              marginBottom: '24px',
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} style={{ height: '26px', objectFit: 'contain' }} alt="Flip" />
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '6px 16px',
-              border: '1px solid rgba(6,182,212,0.4)',
-              borderRadius: '999px',
-              background: 'rgba(6,182,212,0.09)',
-              marginBottom: '22px',
-            }}
-          >
-            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: ACCENT_BRIGHT, display: 'flex' }} />
-            <span
-              style={{
-                color: ACCENT,
-                fontSize: '13px',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-              }}
-            >
-              Atención al cliente y soporte
-            </span>
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              color: INK,
-              fontSize: '48px',
-              fontWeight: 700,
-              lineHeight: 1.12,
-              letterSpacing: '-0.028em',
-              textAlign: 'center',
-              marginBottom: '18px',
-            }}
-          >
-            <span>Automatizá la atención al cliente</span>
-            <span>de tu empresa.</span>
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              color: BODY,
-              fontSize: '20px',
-              lineHeight: 1.45,
-              textAlign: 'center',
-              maxWidth: '760px',
-              marginBottom: '38px',
-            }}
-          >
-            Agentes de IA que responden en segundos, consultan tus sistemas y resuelven la gestión completa.
-          </div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#0A0A0A', color: '#F2EFEA', fontFamily: 'Hanken' }}>
+        <div style={{ position: 'absolute', left: 0, top: MARGIN - 14, width: 1200, display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 86, lineHeight: 1.04, letterSpacing: '-0.04em' }}>
+          <span>Automatizá la atención</span>
+          <span>al cliente de tu empresa</span>
         </div>
 
-        {/* ── Tres consultas resueltas, en fila ── */}
-        <div style={{ display: 'flex', gap: '20px', position: 'relative' }}>
-          {TICKETS.map((t) => (
-            <div
-              key={t.initials}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                width: '336px',
-                padding: '18px',
-                borderRadius: '14px',
-                border: `1px solid ${t.escalated ? LINE : 'rgba(6,182,212,0.38)'}`,
-                background: t.escalated
-                  ? '#FFFFFF'
-                  : 'linear-gradient(160deg, rgba(6,182,212,0.10) 0%, #FFFFFF 62%)',
-              }}
-            >
-              {/* Cliente y canal */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '30px',
-                    height: '30px',
-                    borderRadius: '50%',
-                    background: CREAM,
-                    color: SOFT,
-                    fontSize: '11px',
-                    fontWeight: 700,
-                  }}
-                >
-                  {t.initials}
-                </div>
-                <span style={{ color: INK, fontSize: '14px', fontWeight: 600 }}>{t.name}</span>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    padding: '3px 8px',
-                    borderRadius: '5px',
-                    background: `${t.channel.color}14`,
-                  }}
-                >
-                  <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: t.channel.color, display: 'flex' }} />
-                  <span style={{ color: t.channel.color, fontSize: '11px', fontWeight: 600 }}>{t.channel.label}</span>
-                </div>
-              </div>
-
-              {/* Consulta */}
-              <div style={{ display: 'flex', color: BODY, fontSize: '14px', marginTop: '14px' }}>
-                {t.text}
-              </div>
-
-              {/* Resultado */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  marginTop: '16px',
-                  paddingTop: '14px',
-                  borderTop: `1px solid ${LINE}`,
-                }}
-              >
-                {/* Los glifos ✓ y → no existen en la fuente de Satori: van como SVG. */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '17px',
-                    height: '17px',
-                    borderRadius: '50%',
-                    background: t.escalated ? CREAM : ACCENT_BRIGHT,
-                  }}
-                >
-                  <svg
-                    width="10"
-                    height="10"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke={t.escalated ? '#7A6E5F' : '#FFFFFF'}
-                    strokeWidth={t.escalated ? 2.6 : 3.4}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d={t.escalated ? 'M4 12h15m0 0l-6-6m6 6l-6 6' : 'M4.5 12.75l6 6 9-13.5'} />
-                  </svg>
-                </div>
-                <span
-                  style={{
-                    color: t.escalated ? '#7A6E5F' : ACCENT,
-                    fontSize: '13px',
-                    fontWeight: 600,
-                  }}
-                >
-                  {t.status}
-                </span>
-              </div>
-            </div>
+        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: 'absolute', left: 0, top: 0 }}>
+          {ROWS.map((r, i) => (
+            <path key={r.ask} d={curve(LEFT_END, rowY(i) + BUBBLE.h / 2, LOGO_X - 16, CY + (i - 1) * SPREAD)} stroke="#6A645E" strokeWidth="2" fill="none" />
           ))}
-        </div>
-
-        {/* ── Canales atendidos ── */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '22px', marginTop: '34px', position: 'relative' }}>
-          {CHANNELS.map((c) => (
-            <div key={c.label} style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-              <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: c.color, display: 'flex' }} />
-              <span style={{ color: SOFT, fontSize: '14px', fontWeight: 500 }}>{c.label}</span>
-            </div>
+          {ROWS.map((r, i) => (
+            <path key={r.answer} d={curve(LOGO_X + LOGO.w + 16, CY + (i - 1) * SPREAD, RIGHT_X, rowY(i) + BUBBLE.h / 2)} stroke={r.human ? '#6A645E' : '#4CCFE6'} strokeWidth="2" fill="none" />
           ))}
-        </div>
+        </svg>
 
-        {/* Línea de acento inferior — firma compartida con el resto del sitio */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: '3px',
-            display: 'flex',
-            background: `linear-gradient(to right, transparent 8%, ${ACCENT_BRIGHT} 50%, transparent 92%)`,
-          }}
-        />
+        {ROWS.map((r, i) => (
+          <div key={r.ask} style={{ ...bubble, left: MARGIN, top: rowY(i), background: '#1D1B1A' }}>{r.ask}</div>
+        ))}
+        {/* La "p" baja más que el isotipo: se centra por el isotipo, no por el archivo */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} width={LOGO.w} height={LOGO.h} style={{ position: 'absolute', left: LOGO_X, top: CY - LOGO.h * 0.39 }} alt="" />
+        {ROWS.map((r, i) => (
+          <div key={r.answer} style={{ ...bubble, left: RIGHT_X, top: rowY(i), background: r.human ? '#1D1B1A' : '#4CCFE6', color: r.human ? '#F2EFEA' : '#0A0A0A' }}>{r.answer}</div>
+        ))}
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: 'Hanken', data: font, weight: 300, style: 'normal' }] }
   )
 }

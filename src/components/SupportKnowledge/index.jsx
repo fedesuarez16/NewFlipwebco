@@ -15,7 +15,7 @@ export default function SupportKnowledge() {
   return (
     <Panel>
       <PanelHeader title="Preguntas sin respuesta" subtitle="Detectadas esta semana">
-        <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white whitespace-nowrap" style={{ color: ACCENT }} aria-live="polite">
+        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#1D1B1A] whitespace-nowrap" style={{ color: ACCENT }} aria-live="polite">
           {pending === 0 ? 'Todo al día' : `${pending} por revisar`}
         </span>
       </PanelHeader>
@@ -25,19 +25,19 @@ export default function SupportKnowledge() {
           return (
             <li key={g.q} className="px-5 py-5 border-b last:border-b-0" style={{ borderColor: LINE }}>
               <div className="flex items-baseline justify-between gap-4">
-                <span className="text-[13px] font-semibold" style={{ color: INK }}>{g.q}</span>
+                <span className="text-[13px] font-medium" style={{ color: INK }}>{g.q}</span>
                 <span className="text-xs whitespace-nowrap" style={{ color: MUTED }}>{g.times} veces</span>
               </div>
               <p className="mt-1.5 text-[13px] leading-relaxed" style={{ color: BODY }}>{g.draft}</p>
               <div className="mt-3 h-8 flex items-center">
                 {done ? (
-                  <span className="flex items-center gap-2 text-xs font-semibold" style={{ color: ACCENT }}><Check />El agente ya la usa</span>
+                  <span className="flex items-center gap-2 text-xs font-medium" style={{ color: ACCENT }}><Check />El agente ya la usa</span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setApproved((a) => [...a, i])}
                     aria-label={`Aprobar respuesta: ${g.q}`}
-                    className={`text-xs font-semibold px-3.5 py-2 rounded-lg border transition-colors hover:border-[#0A0A0A] ${FOCUS}`}
+                    className={`text-xs font-medium px-3.5 py-2 rounded-lg border transition-colors hover:border-[#F2EFEA] ${FOCUS}`}
                     style={{ borderColor: LINE, color: INK }}
                   >
                     Aprobar respuesta

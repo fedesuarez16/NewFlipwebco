@@ -71,7 +71,7 @@ export default function SupportWorkspace() {
   return (
     <Panel>
       <PanelHeader title="Bandeja de atención" subtitle="Todos los canales en un solo lugar">
-        <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white whitespace-nowrap" style={{ color: ACCENT }}>
+        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#1D1B1A] whitespace-nowrap" style={{ color: ACCENT }}>
           Agente activo
         </span>
       </PanelHeader>
@@ -85,15 +85,15 @@ export default function SupportWorkspace() {
               type="button"
               aria-pressed={i === active}
               onClick={() => { setTouched(true); setActive(i) }}
-              className={`w-[210px] md:w-full flex-shrink-0 text-left px-4 py-3.5 border-r md:border-r-0 md:border-b transition-colors hover:bg-white ${FOCUS} focus-visible:-outline-offset-2`}
-              style={{ borderColor: LINE, background: i === active ? '#FFFFFF' : undefined }}
+              className={`w-[210px] md:w-full flex-shrink-0 text-left px-4 py-3.5 border-r md:border-r-0 md:border-b transition-colors hover:bg-[#1D1B1A] ${FOCUS} focus-visible:-outline-offset-2`}
+              style={{ borderColor: LINE, background: i === active ? CREAM : undefined }}
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-semibold truncate" style={{ color: INK }}>{c.name}</span>
+                <span className="text-[13px] font-medium truncate" style={{ color: INK }}>{c.name}</span>
                 <ChannelTag channel={c.channel} />
               </span>
               <span className="block text-xs truncate mt-1" style={{ color: BODY }}>{c.preview}</span>
-              <span className="block text-[11px] font-semibold mt-1.5" style={{ color: c.human ? WARN : ACCENT }}>{c.status}</span>
+              <span className="block text-[11px] font-medium mt-1.5" style={{ color: c.human ? WARN : ACCENT }}>{c.status}</span>
             </button>
           ))}
         </div>
@@ -119,10 +119,10 @@ export default function SupportWorkspace() {
         {/* Ficha del cliente */}
         <div className="hidden lg:block border-l px-5 py-5" style={{ borderColor: LINE, background: PAPER }}>
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: CREAM, color: BODY }}>
+            <span className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-medium" style={{ background: CREAM, color: BODY }}>
               {current.initials}
             </span>
-            <span className="text-[13px] font-semibold" style={{ color: INK }}>{current.name}</span>
+            <span className="text-[13px] font-medium" style={{ color: INK }}>{current.name}</span>
           </div>
           <dl className="mt-5 space-y-2.5">
             {current.facts.map(([k, v]) => (
@@ -133,7 +133,7 @@ export default function SupportWorkspace() {
             ))}
           </dl>
           <div className="mt-6 pt-5 border-t" style={{ borderColor: LINE }}>
-            <div className="text-xs font-semibold mb-3" style={{ color: INK }}>Lo que hizo el agente</div>
+            <div className="text-xs font-medium mb-3" style={{ color: INK }}>Lo que hizo el agente</div>
             <ul className="space-y-2.5">
               {current.actions.map((a) => (
                 <li key={a} className="flex gap-2 text-xs leading-snug" style={{ color: BODY }}>

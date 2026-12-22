@@ -1,14 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ACCENT, ACCENT_BRIGHT, INK, LINE, CREAM, PAPER, SURFACE, MUTED as SOFT } from '@/components/SupportUI'
 
-const ACCENT = '#0E7490'
-const ACCENT_BRIGHT = '#06B6D4'
-const INK = '#0A0A0A'
-const BODY = '#6B6055'
-const SOFT = '#756A5F'
-const LINE = '#E2D9CC'
-const CREAM = '#F5EFE6'
 
 /* Los pasos `context` no van al chat: alimentan el panel derecho.
    Mientras uno está pendiente, el chat muestra el typing — el agente
@@ -17,7 +11,7 @@ const SCRIPT = [
   { kind: 'client', text: 'Hola, hice un pedido hace 5 días y todavía no me llegó nada', ms: 1700 },
   { kind: 'context', label: 'Cliente identificado', value: 'Lucía M. · compra desde 2023', ms: 900 },
   { kind: 'context', label: 'ERP · Pedido #4821', value: 'En tránsito · llega mañana', ms: 900 },
-  { kind: 'agent', text: 'Hola Lucía 👋 Tu pedido #4821 salió del depósito el martes y llega mañana entre las 9 y las 14.', ms: 1900 },
+  { kind: 'agent', text: 'Hola Lucía. Tu pedido #4821 salió del depósito el martes y llega mañana entre las 9 y las 14.', ms: 1900 },
   { kind: 'client', text: '¿Puedo cambiar la dirección? Me mudé la semana pasada', ms: 1700 },
   { kind: 'context', label: 'Transportista', value: 'Envío todavía modificable', ms: 950 },
   { kind: 'agent', text: 'Sí, todavía se puede. Pasame la dirección nueva y la actualizo ahora mismo.', ms: 1600 },
@@ -36,8 +30,8 @@ function Bubble({ kind, text }) {
         className="max-w-[82%] px-3 py-2 text-[13px] leading-relaxed"
         style={
           isAgent
-            ? { background: CREAM, color: INK, borderRadius: '12px 12px 12px 3px' }
-            : { background: 'rgba(6,182,212,0.13)', color: '#0B4F60', borderRadius: '12px 12px 3px 12px' }
+            ? { background: '#10303A', color: '#D3F1F7', borderRadius: '12px 12px 12px 3px' }
+            : { background: CREAM, color: INK, borderRadius: '12px 12px 3px 12px' }
         }
       >
         {text}
@@ -49,7 +43,7 @@ function Bubble({ kind, text }) {
 function TypingDots() {
   return (
     <div className="flex justify-start">
-      <div className="px-3 py-2.5 flex items-center gap-1" style={{ background: CREAM, borderRadius: '12px 12px 12px 3px' }}>
+      <div className="px-3 py-2.5 flex items-center gap-1" style={{ background: '#10303A', borderRadius: '12px 12px 12px 3px' }}>
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
@@ -87,7 +81,7 @@ function ContextRow({ item, index }) {
         <svg
           className="w-2 h-2"
           fill="none"
-          stroke={item.action ? '#FFFFFF' : ACCENT}
+          stroke={item.action ? '#0A0A0A' : ACCENT}
           strokeWidth={3.5}
           viewBox="0 0 24 24"
         >
@@ -96,7 +90,7 @@ function ContextRow({ item, index }) {
       </span>
 
       <div className="min-w-0">
-        <div className="text-[11px] font-bold leading-tight" style={{ color: item.action ? ACCENT : '#5F564F' }}>
+        <div className="text-[11px] font-medium leading-tight" style={{ color: item.action ? ACCENT : INK }}>
           {item.label}
         </div>
         <div className="text-[11px] leading-tight mt-0.5" style={{ color: SOFT }}>
@@ -129,8 +123,8 @@ export default function SupportAgentConsole() {
 
   return (
     <div
-      className="rounded-2xl border overflow-hidden w-full"
-      style={{ background: '#FFFFFF', borderColor: LINE, boxShadow: '0 12px 40px -18px rgba(10,10,10,0.18)' }}
+      className="rounded-[20px] border overflow-hidden w-full"
+      style={{ background: SURFACE, borderColor: LINE }}
     >
       <div className="grid md:grid-cols-[1.45fr_1fr]">
 
@@ -138,23 +132,23 @@ export default function SupportAgentConsole() {
         <div className="flex flex-col border-b md:border-b-0 md:border-r" style={{ borderColor: LINE }}>
           <div
             className="flex items-center justify-between px-4 py-3 border-b flex-shrink-0"
-            style={{ background: CREAM, borderColor: LINE }}
+            style={{ borderColor: LINE }}
           >
             <div className="flex items-center gap-2.5">
               <div
-                className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-medium"
                 style={{ background: 'rgba(6,182,212,0.16)', color: ACCENT }}
               >
                 IA
               </div>
               <div>
-                <div className="text-[13px] font-semibold leading-tight" style={{ color: INK }}>Agente de soporte</div>
+                <div className="text-[13px] font-medium leading-tight" style={{ color: INK }}>Agente de soporte</div>
                 <div className="text-[11px] font-medium leading-tight" style={{ color: ACCENT }}>en línea · responde en 8s</div>
               </div>
             </div>
             <span
               className="text-[11px] font-medium px-2 py-1 rounded-full"
-              style={{ background: '#FFFFFF', color: SOFT, border: `1px solid ${LINE}` }}
+              style={{ background: CREAM, color: SOFT, border: `1px solid ${LINE}` }}
             >
               WhatsApp
             </span>
@@ -184,12 +178,12 @@ export default function SupportAgentConsole() {
         </div>
 
         {/* ── Panel derecho: lo que el agente consulta y ejecuta ── */}
-        <div className="flex flex-col" style={{ background: '#FBF9F6' }}>
+        <div className="flex flex-col" style={{ background: PAPER }}>
           <div
             className="px-4 py-3 border-b flex items-center justify-between flex-shrink-0"
-            style={{ background: '#F7F2EA', borderColor: LINE }}
+            style={{ borderColor: LINE }}
           >
-            <span className="text-[12px] font-bold" style={{ color: '#5F564F' }}>
+            <span className="text-[12px] font-medium" style={{ color: INK }}>
               Lo que hace el agente
             </span>
             <span className="text-[11px] font-medium tabular-nums" style={{ color: SOFT }}>
@@ -218,7 +212,7 @@ export default function SupportAgentConsole() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="text-[12px] font-bold" style={{ color: ACCENT }}>
+                  <div className="text-[12px] font-medium" style={{ color: ACCENT }}>
                     Resuelto en 1:12 ✓
                   </div>
                   <div className="text-[11px] mt-0.5" style={{ color: SOFT }}>

@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { Panel, FOCUS, ACCENT, INK, BODY, MUTED, LINE, CREAM } from '@/components/SupportUI'
+import { Panel, FOCUS, ACCENT, INK, BODY, MUTED, LINE } from '@/components/SupportUI'
 
 const INDUSTRIES = [
   {
@@ -43,15 +43,15 @@ export default function SupportIndustries() {
 
   return (
     <Panel>
-      <div className="flex flex-wrap gap-2 px-5 py-4 border-b" style={{ background: CREAM, borderColor: LINE }}>
+      <div className="flex flex-wrap gap-2 px-5 py-4 border-b" style={{ borderColor: LINE }}>
         {INDUSTRIES.map((x, i) => (
           <button
             key={x.name}
             type="button"
             aria-pressed={i === active}
             onClick={() => setActive(i)}
-            className={`text-[13px] font-semibold px-4 py-2 rounded-full border transition-colors hover:border-[#0E7490] ${FOCUS}`}
-            style={{ background: i === active ? '#FFFFFF' : 'transparent', borderColor: i === active ? ACCENT : '#DCCFBE', color: i === active ? ACCENT : BODY }}
+            className={`text-[13px] font-medium px-4 py-2 rounded-full border transition-colors hover:border-[#F2EFEA] ${FOCUS}`}
+            style={{ background: i === active ? '#1D1B1A' : 'transparent', borderColor: i === active ? ACCENT : LINE, color: i === active ? ACCENT : BODY }}
           >
             {x.name}
           </button>
@@ -60,16 +60,16 @@ export default function SupportIndustries() {
       <ul>
         {current.rows.map(([question, answer, human]) => (
           <li key={question} className="grid md:grid-cols-[1fr_1.2fr_130px] gap-1.5 md:gap-6 px-5 py-5 border-b" style={{ borderColor: LINE }}>
-            <span className="text-[15px] font-semibold" style={{ color: INK }}>{question}</span>
+            <span className="text-[15px] font-medium" style={{ color: INK }}>{question}</span>
             <span className="text-sm leading-relaxed" style={{ color: BODY }}>{answer}</span>
-            <span className="text-xs font-semibold md:text-right md:pt-1" style={{ color: human ? MUTED : ACCENT }}>
+            <span className="text-xs font-medium md:text-right md:pt-1" style={{ color: human ? MUTED : ACCENT }}>
               {human ? 'Tu equipo' : 'Agente'}
             </span>
           </li>
         ))}
       </ul>
       <p className="px-5 py-4 text-[13px]" style={{ color: BODY }}>
-        <span className="font-semibold" style={{ color: INK }}>Lo conectamos con: </span>{current.systems}
+        <span className="font-medium" style={{ color: INK }}>Lo conectamos con: </span>{current.systems}
       </p>
     </Panel>
   )

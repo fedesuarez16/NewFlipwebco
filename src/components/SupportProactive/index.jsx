@@ -23,7 +23,7 @@ export default function SupportProactive() {
             type="button"
             aria-pressed={i === active}
             onClick={() => setActive(i)}
-            className={`text-xs font-medium px-3 py-1.5 rounded-full border transition-colors hover:border-[#0E7490] ${FOCUS}`}
+            className={`text-xs font-medium px-3 py-1.5 rounded-full border transition-colors hover:border-[#F2EFEA] ${FOCUS}`}
             style={{ borderColor: i === active ? ACCENT : LINE, color: i === active ? ACCENT : BODY }}
           >
             {ev.tab}
@@ -33,7 +33,7 @@ export default function SupportProactive() {
 
       <div className="px-5 py-5 min-h-[190px]">
         <div className="text-xs" style={{ color: MUTED }}>Cuando pasa esto</div>
-        <div className="text-[13px] font-semibold mt-1 mb-4" style={{ color: INK }}>{e.trigger}</div>
+        <div className="text-[13px] font-medium mt-1 mb-4" style={{ color: INK }}>{e.trigger}</div>
         <Bubble fromAgent>{e.message}</Bubble>
       </div>
 
@@ -44,7 +44,7 @@ export default function SupportProactive() {
             <span className="h-2 rounded-full overflow-hidden" style={{ background: CREAM }}>
               <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${(n / e.sent) * 100}%`, background: ACCENT_BRIGHT }} />
             </span>
-            <span className="text-right font-semibold tabular-nums" style={{ color: INK }}>{n}</span>
+            <span className="text-right font-medium tabular-nums" style={{ color: INK }}>{n}</span>
           </div>
         ))}
       </div>

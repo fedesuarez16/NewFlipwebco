@@ -1,30 +1,31 @@
 /* Piezas compartidas por los mockups de /servicios/atencion-al-cliente.
-   ACCENT es el cian legible sobre claro; ACCENT_BRIGHT va solo en gráficos. */
-export const ACCENT = '#0E7490'
-export const ACCENT_BRIGHT = '#06B6D4'
-export const INK = '#0A0A0A'
-export const BODY = '#5F564F'
-export const MUTED = '#756A5F'
-export const LINE = '#E2D9CC'
-export const CREAM = '#F5EFE6'
-export const PAPER = '#FBF9F6'
-export const WARN = '#9A4B12'
+   Regla de color: el celeste marca lo que hace el agente, nada más. */
+export const ACCENT = '#4CCFE6'
+export const ACCENT_BRIGHT = '#22B8D1'
+export const INK = '#F2EFEA'
+export const BODY = '#B5AEA6'
+export const MUTED = '#968F87'
+export const LINE = '#2A2826'
+export const CREAM = '#1D1B1A'
+export const PAPER = '#151413'
+export const SURFACE = '#111010'
+export const WARN = '#F0A070'
 
 export const CHANNELS = {
-  whatsapp: { label: 'WhatsApp', color: '#0D7A3E' },
-  instagram: { label: 'Instagram', color: '#C71E5E' },
-  web: { label: 'Chat web', color: '#0E7490' },
-  email: { label: 'Email', color: '#756A5F' },
+  whatsapp: { label: 'WhatsApp', color: '#5CCB8B' },
+  instagram: { label: 'Instagram', color: '#F285AC' },
+  web: { label: 'Chat web', color: '#A9B4F5' },
+  email: { label: 'Email', color: '#B5AEA6' },
 }
 
 export const FOCUS =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7490]'
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4CCFE6]'
 
 export function Panel({ children, className = '' }) {
   return (
     <div
-      className={`rounded-2xl border overflow-hidden w-full text-left ${className}`}
-      style={{ background: '#FFFFFF', borderColor: LINE, boxShadow: '0 12px 40px -18px rgba(10,10,10,0.18)' }}
+      className={`rounded-[20px] border overflow-hidden w-full text-left ${className}`}
+      style={{ background: SURFACE, borderColor: LINE }}
     >
       {children}
     </div>
@@ -35,10 +36,10 @@ export function PanelHeader({ title, subtitle, children }) {
   return (
     <div
       className="flex items-center justify-between gap-3 px-5 py-3.5 border-b"
-      style={{ background: CREAM, borderColor: LINE }}
+      style={{ borderColor: LINE }}
     >
       <div className="min-w-0">
-        <div className="text-[13px] font-semibold leading-tight" style={{ color: INK }}>{title}</div>
+        <div className="text-[13px] font-medium leading-tight" style={{ color: INK }}>{title}</div>
         {subtitle && <div className="text-[11px] leading-tight mt-1" style={{ color: MUTED }}>{subtitle}</div>}
       </div>
       {children}
@@ -58,7 +59,7 @@ export function ChannelTag({ channel }) {
   const c = CHANNELS[channel]
   return (
     <span
-      className="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded whitespace-nowrap"
+      className="inline-block text-[10px] font-medium px-1.5 py-0.5 rounded whitespace-nowrap"
       style={{ color: c.color, background: `${c.color}14` }}
     >
       {c.label}
@@ -75,8 +76,8 @@ export function Bubble({ fromAgent, clientView = false, children }) {
       <div
         className="max-w-[85%] px-3.5 py-2.5 text-[13px] leading-snug"
         style={{
-          background: right ? '#DDF3F8' : CREAM,
-          color: right ? '#0B4F60' : INK,
+          background: fromAgent ? '#10303A' : CREAM,
+          color: fromAgent ? '#D3F1F7' : INK,
           borderRadius: right ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
         }}
       >

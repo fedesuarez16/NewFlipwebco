@@ -40,8 +40,8 @@ export default function SupportRules() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setModes((prev) => prev.map((x, xi) => (xi === i ? mi : x)))}
-                      className={`text-xs font-medium px-1.5 py-2 rounded-md transition-colors hover:text-[#0A0A0A] ${FOCUS}`}
-                      style={{ background: on ? '#FFFFFF' : 'transparent', color: on ? ACCENT : BODY, boxShadow: on ? '0 1px 3px rgba(10,10,10,0.12)' : 'none' }}
+                      className={`text-xs font-medium px-1.5 py-2 rounded-md transition-colors hover:text-[#F2EFEA] ${FOCUS}`}
+                      style={{ background: on ? '#35312E' : 'transparent', color: on ? (mi === 0 ? ACCENT : INK) : BODY }}
                     >
                       {m}
                     </button>
