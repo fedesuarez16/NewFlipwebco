@@ -8,7 +8,7 @@ export const metadata = {
   description: 'Mapeamos qué preguntan tus clientes y después automatizamos la atención entera con agentes de IA: responden en segundos, consultan tus sistemas, resuelven gestiones y derivan al equipo cuando hace falta. Diagnóstico inicial gratuito.',
   openGraph: {
     title: 'Automatizá la atención al cliente de tu empresa',
-    description: 'WhatsApp, Instagram, chat y mail atendidos las 24 horas. Las consultas repetidas se resuelven solas y el resto llega a tu equipo con el caso armado. Diagnóstico gratuito.',
+    description: 'Tus clientes reciben respuesta al instante, a cualquier hora. Tu equipo se ocupa solo de lo que necesita una persona.',
     url: 'https://www.flipwebco.com/servicios/atencion-al-cliente',
     siteName: 'Flipwebco',
     locale: 'es_ES',
@@ -17,7 +17,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Automatizá la atención al cliente de tu empresa',
-    description: 'WhatsApp, Instagram, chat y mail atendidos las 24 horas. Las consultas repetidas se resuelven solas y el resto llega a tu equipo con el caso armado. Diagnóstico gratuito.',
+    description: 'Tus clientes reciben respuesta al instante, a cualquier hora. Tu equipo se ocupa solo de lo que necesita una persona.',
   },
 }
 
